@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Браузерные проверки — ПР3</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      margin: 20px;
+      background: #f4f5f7;
+      color: #172b4d;
+    }
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    h1 { margin-top: 0; }
+    .status-summary {
+      font-size: 1.2rem;
+      font-weight: bold;
+      padding: 12px;
+      border-radius: 6px;
+      margin-bottom: 20px;
+      background: #e3fcef;
+      color: #006644;
+    }
+    .status-summary.has-errors {
+      background: #ffebe6;
+      color: #bf2600;
+    }
+    pre {
+      background: #091e420f;
+      padding: 15px;
+      border-radius: 6px;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      font-family: monospace;
+    }
+    iframe {
+      width: 100%;
+      height: 400px;
+      border: 1px solid #dfe1e6;
+      border-radius: 6px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Автоматические браузерные проверки (ПР3)</h1>
+    <div id="summary" class="status-summary">Запуск проверок...</div>
+    <h3>Текстовый протокол:</h3>
+    <pre id="log">Загрузка тестов...</pre>
+    
+    <iframe id="test-app-frame" src="./index.html"></iframe>
+  </div>
+
+  <script type="module">
+    import { runBrowserChecks } from "./checks/browser.checks.js";
+
+    const summaryEl = document.getElementById("summary");
+    const logEl = document.getElementById("log");
+    const iframe = document.getElementById("test-app-frame");
+
+    iframe.addEventListener("load", async () => {
+      try {
+        const results = await runBrowserChecks(iframe.contentWindow);
+        logEl.textContent = results.log;
+        summaryEl.textContent = `Всего: ${results.total}. Пройдено: ${results.passed}. Ошибок: ${results.failed}.`;
+        if (results.failed > 0) {
+          summaryEl.classList.add("has-errors");
+        } else {
+          summaryEl.classList.remove("has-errors");
+        }
+      } catch (err) {
+        summaryEl.textContent = "Ошибка выполнения проверок";
+        summaryEl.classList.add("has-errors");
+        logEl.textContent = err.stack || err.message;
+      }
+    });
+  </script>
+</body>
+</html>

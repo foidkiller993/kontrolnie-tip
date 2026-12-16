@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Управление задачами — ПР3</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Список задач</h1>
+      <a href="./index.html?dataset=variant">Свой вариант</a>
+    </header>
+
+    <div id="operation-message" class="error-message"></div>
+
+    <section id="task-summary" class="summary-card">
+      <p>Всего: <strong data-stat="total">0</strong></p>
+      <p>Выполнено: <strong data-stat="completed">0</strong></p>
+      <p>Осталось: <strong data-stat="pending">0</strong></p>
+      <p>Прогресс: <strong data-stat="progress">0.0%</strong></p>
+      <p>Показано: <strong data-stat="visible">0</strong></p>
+    </section>
+
+    <div id="task-filters" class="filters">
+      <button type="button" data-filter="all" class="is-active" aria-pressed="true">Все</button>
+      <button type="button" data-filter="pending" aria-pressed="false">В работе</button>
+      <button type="button" data-filter="completed" aria-pressed="false">Выполненные</button>
+    </div>
+
+    <p id="empty-message" class="empty-hint" hidden></p>
+
+    <ul id="task-list" class="task-list"></ul>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

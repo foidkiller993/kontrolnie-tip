@@ -1,0 +1,36 @@
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  padding: 20px;
+  background: #fff;
+}
+
+.summary-card p {
+  margin: 4px 0;
+}
+
+.filters button {
+  margin-right: 5px;
+  padding: 4px 8px;
+}
+
+.filters button.is-active {
+  font-weight: bold;
+  background-color: #0052cc;
+  color: white;
+}
+
+.task-list {
+  list-style: none;
+  padding: 0;
+}
+
+.task-card {
+  border: 1px solid #ccc;
+  padding: 10px;
+  margin-bottom: 8px;
+  border-radius: 4px;
+}
+
+.task-actions button {
+  margin-right: 5px;
+}
