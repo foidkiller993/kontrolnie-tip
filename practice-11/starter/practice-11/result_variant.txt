@@ -1,0 +1,7 @@
+ priority | task_count 
+----------+------------
+ high     |          5
+ medium   |          4
+ low      |          3
+(3 rows)
+
